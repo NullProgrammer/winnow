@@ -258,6 +258,8 @@ def score_gold(
     """Score the trained model against the human-verified gold set."""
     from .score_gold import render, score
 
+import utils.transport
+import utils.session
     gold = gold_dir / "gold.jsonl"
     for path, what in ((gold, "gold set (run `piiclf label`)"), (model_dir, "model (run `piiclf train`)")):
         if not path.exists():
